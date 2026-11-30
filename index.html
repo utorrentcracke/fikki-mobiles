@@ -1,21 +1,36 @@
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<title>Fikki Mobiles</title>
-<link rel="stylesheet" href="styles/main.css">
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Fikki Mobiles — survivre à la nuit dans la forêt</title>
+  <meta name="description" content="Jeu de survie 3D dans une forêt hantée : ramasse du bois, rallume le feu du camp avant la nuit, pêche dans l'étang, fabrique murs et pièges, et échappe au monstre qui rôde entre les arbres.">
+  <meta name="theme-color" content="#0b1218">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <meta property="og:title" content="Fikki Mobiles">
+  <meta property="og:description" content="Survis à la nuit dans une forêt hantée : feu de camp, pêche, établi, et le monstre qui rôde.">
+  <meta property="og:image" content="assets/icon.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <div id="stage"></div>
+  <div id="hud"></div>
 
-<div id="stage"></div>
-<div id="hud"></div>
-
-<!-- Three.js is ESM-only and its addons import the bare specifier "three", so
-     the specifier has to be mapped to the vendored build. The map must come
-     before any module that uses it. Nothing here reaches off-device: every
-     target is a file inside the project. -->
-<script type="importmap">
-{
-  "imports": {
-    "three": "./vendor/three/three.module.min.js",
-    "three/addons/": "./vendor/three/addons/"
+  <!-- Three.js is ESM-only and its addons import the bare specifier "three", so
+       the specifier has to be mapped to the vendored build. The map must come
+       before any module that uses it. Nothing here reaches off-device: every
+       target is a file inside the project. -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/three.module.min.js",
+      "three/addons/": "./vendor/three/addons/"
+    }
   }
-}
-</script>
-<script type="module" src="src/main.js"></script>
+  </script>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

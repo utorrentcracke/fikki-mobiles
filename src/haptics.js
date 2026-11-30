@@ -28,40 +28,31 @@
 // Engine, so it does nothing when the game is opened in a plain browser.
 
 export const HAPTICS = {
-  // A single short tick — the smallest thing worth feeling.
-  tick: {
-    events: [
-      { type: 'transient', time: 0, intensity: 0.5, sharpness: 0.8 }
-    ]
-  },
+  tick: { events: [{ intensity: 0.5, sharpness: 0.8, time: 0, type: 'transient' }] },
 
-  // A crack followed by a fading rumble. A tap alone reads as a click; the tail
-  // is what makes it read as an impact.
-  impact: {
-    events: [
-      { type: 'transient', time: 0, intensity: 1, sharpness: 0.9 },
-      { type: 'continuous', time: 0.02, duration: 0.28, intensity: 0.55, sharpness: 0.2 }
-    ]
-  },
+  impact: { events: [{ intensity: 1, sharpness: 0.9, time: 0, type: 'transient' }, { duration: 0.28, intensity: 0.55, sharpness: 0.2, time: 0.02, type: 'continuous' }] },
 
-  // A curve ramps a value smoothly across an event, which stepped segments
-  // cannot do. This one swells and falls away.
-  charge: {
-    events: [
-      { type: 'continuous', time: 0, duration: 0.8, intensity: 0.4, sharpness: 0.3 }
-    ],
-    curves: [
-      {
-        parameter: 'intensity',
-        time: 0,
-        points: [
-          { time: 0, value: 0.1 },
-          { time: 0.6, value: 1 },
-          { time: 0.8, value: 0 }
-        ]
-      }
-    ]
-  }
+  charge: { curves: [{ parameter: 'intensity', points: [{ time: 0, value: 0.1 }, { time: 0.6, value: 1 }, { time: 0.8, value: 0 }], time: 0 }], events: [{ duration: 0.8, intensity: 0.4, sharpness: 0.3, time: 0, type: 'continuous' }] },
+
+  chop: { events: [{ intensity: 0.55, sharpness: 0.75, time: 0, type: 'transient' }, { duration: 0.12, intensity: 0.35, sharpness: 0.25, time: 0.03, type: 'continuous' }] },
+
+  pickup: { events: [{ intensity: 0.3, sharpness: 0.9, time: 0, type: 'transient' }, { intensity: 0.42, sharpness: 0.95, time: 0.07, type: 'transient' }] },
+
+  firelight: { events: [{ attackTime: 0.02, decayTime: 0.1, duration: 0.7, intensity: 0.5, sharpness: 0.2, time: 0, type: 'continuous' }, { intensity: 0.8, sharpness: 0.6, time: 0.02, type: 'transient' }] },
+
+  fireout: { events: [{ duration: 0.55, intensity: 0.55, releaseTime: 0.5, sharpness: 0.15, time: 0, type: 'continuous' }] },
+
+  hurt: { events: [{ intensity: 0.45, sharpness: 0.2, time: 0, type: 'transient' }, { duration: 0.22, intensity: 0.3, sharpness: 0.1, time: 0.05, type: 'continuous' }] },
+
+  death: { events: [{ intensity: 0.9, sharpness: 0.3, time: 0, type: 'transient' }, { duration: 0.9, intensity: 0.6, releaseTime: 0.6, sharpness: 0.05, time: 0.12, type: 'continuous' }] },
+
+  bite: { events: [{ intensity: 0.7, sharpness: 0.9, time: 0, type: 'transient' }, { intensity: 0.85, sharpness: 0.95, time: 0.07, type: 'transient' }] },
+
+  catch: { events: [{ intensity: 0.3, sharpness: 0.8, time: 0, type: 'transient' }, { intensity: 0.45, sharpness: 0.85, time: 0.08, type: 'transient' }, { attackTime: 0.02, decayTime: 0.3, duration: 0.45, intensity: 0.6, sharpness: 0.35, time: 0.16, type: 'continuous' }] },
+
+  eat: { events: [{ intensity: 0.22, sharpness: 0.1, time: 0, type: 'transient' }, { intensity: 0.3, sharpness: 0.12, time: 0.16, type: 'transient' }] },
+
+  cooked: { events: [{ intensity: 0.35, sharpness: 0.85, time: 0, type: 'transient' }, { intensity: 0.45, sharpness: 0.9, time: 0.09, type: 'transient' }] }
 };
 
 const channel =

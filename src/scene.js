@@ -40,11 +40,61 @@ export class SceneManager {
     this.clock = new THREE.Clock();
     this.scene = null;
 
+    // Presentation settings the player can change from the menu.
+    this.quality = 'haut';
+    this.maxFps = 0;
+    this.frameBudget = 0;
+    this.loadSettings();
+    this.applyQuality();
+
     // The panel can be any shape, a phone's or a wide window's, and can change
     // while the game runs, so the canvas follows the element rather than the
     // window.
     this.observer = new ResizeObserver(() => this.resize());
     this.observer.observe(stage);
+  }
+
+  loadSettings() {
+    try {
+      const raw = window.localStorage.getItem('fy-mobile-settings');
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      if (typeof saved.quality === 'string') this.quality = saved.quality;
+      if (typeof saved.maxFps === 'number') this.maxFps = saved.maxFps;
+    } catch (error) {
+      // No settings yet, or storage refused: the defaults are fine.
+    }
+  }
+
+  saveSettings() {
+    try {
+      window.localStorage.setItem(
+        'fy-mobile-settings',
+        JSON.stringify({ quality: this.quality, maxFps: this.maxFps })
+      );
+    } catch (error) {
+      // A private window may refuse; the settings still apply for this run.
+    }
+  }
+
+  setQuality(quality) {
+    this.quality = quality;
+    this.applyQuality();
+    this.saveSettings();
+  }
+
+  /// 'bas' renders at one device pixel, 'haut' at up to two.
+  applyQuality() {
+    const caps = { bas: 1, moyen: 1.5, haut: 2 };
+    const cap = caps[this.quality] === undefined ? 2 : caps[this.quality];
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, cap));
+    this.resize();
+  }
+
+  /// 0 means every frame the screen can draw.
+  setMaxFps(fps) {
+    this.maxFps = Math.max(0, Math.round(fps));
+    this.saveSettings();
   }
 
   /// Replaces the running scene. Pass the class, not an instance.
@@ -78,7 +128,16 @@ export class SceneManager {
     this.renderer.setAnimationLoop(() => {
       // Capped because a backgrounded tab returns one enormous delta, and
       // anything integrating against it teleports through the world.
-      const dt = Math.min(this.clock.getDelta(), 0.1);
+      const raw = Math.min(this.clock.getDelta(), 0.1);
+      this.frameBudget += raw;
+
+      // A chosen frame rate is a ceiling: the time skipped is kept, so the game
+      // still advances at the same pace at 30 as at 60.
+      if (this.maxFps > 0 && this.frameBudget < 1 / this.maxFps) return;
+
+      const dt = Math.min(this.frameBudget, 0.1);
+      this.frameBudget = 0;
+
       if (this.scene) {
         this.scene.update(dt);
         this.renderer.render(this.scene.root, this.camera);
