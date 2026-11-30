@@ -1,0 +1,42 @@
+plugins {
+  id 'com.android.application'
+}
+
+android {
+  namespace 'com.fikki.mobiles'
+  compileSdk 34
+
+  defaultConfig {
+    applicationId 'com.fikki.mobiles'
+    minSdk 24
+    targetSdk 34
+    versionCode 1
+    versionName '1.0'
+  }
+
+  buildTypes {
+    debug {
+      // Signed with the debug key, so the file installs straight away.
+    }
+    release {
+      minifyEnabled false
+    }
+  }
+
+  compileOptions {
+    sourceCompatibility JavaVersion.VERSION_17
+    targetCompatibility JavaVersion.VERSION_17
+  }
+
+  // The game is copied into assets/www by the build workflow; nothing here is
+  // generated, so there is no other source set to declare.
+  sourceSets {
+    main {
+      assets.srcDirs = ['src/main/assets']
+    }
+  }
+}
+
+dependencies {
+  implementation 'androidx.webkit:webkit:1.11.0'
+}

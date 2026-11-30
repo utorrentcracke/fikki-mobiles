@@ -33,3 +33,10 @@ Le but : ramasser du bois autour du camp et rallumer le feu avant la nuit. Le ce
 ## Multijoueur
 
 Les salons, les amis et le chat passent par `server.js`, un petit relais Node à héberger à côté des fichiers. Sur un hébergement purement statique, tout le reste du jeu fonctionne et seuls ces salons restent indisponibles.
+
+## Application Android (.apk)
+
+Le dossier `android/` emballe le jeu dans une WebView plein écran, sans réseau : les fichiers sont servis depuis les assets de l'application, ce qui laisse fonctionner les modules ES et la sauvegarde locale.
+
+L'APK se construit tout seul dans le cloud : à chaque poussée sur `main`, le déploiement « Build the Android APK » copie le jeu dans l'application puis compile un APK de test signé. Le fichier se télécharge depuis la page du déploiement, dans la section **Artifacts** (`fikki-mobiles-apk`), puis s'installe sur un téléphone Android en autorisant les sources inconnues.
+
